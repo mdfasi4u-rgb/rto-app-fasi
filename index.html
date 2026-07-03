@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#0B1F3A"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="RTO Standards"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="description" content="2025 Standards for RTOs — official legislation (F2025L00354), effective 1 July 2025."/>
+<title>RTO Standards 2025</title>
+<link rel="manifest" id="mf"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;background:#F0F4F8;color:#1A202C;}
+#app{height:100dvh;display:flex;flex-direction:column;overflow:hidden;max-width:900px;margin:0 auto;}
+.topbar{background:#0B1F3A;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px;flex-shrink:0;box-shadow:0 2px 16px rgba(0,0,0,.35);}
+.topbar-logo{width:32px;height:32px;border-radius:8px;background:#00BFA6;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.topbar-info{flex:1;min-width:0;}
+.topbar-title{font-size:15px;font-weight:800;color:#fff;line-height:1.2;}
+.topbar-sub{font-size:11px;color:rgba(255,255,255,.5);margin-top:1px;}
+.back-btn{background:rgba(255,255,255,.12);border:none;color:#fff;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.back-btn:active{background:rgba(255,255,255,.25);}
+.pct-pill{background:rgba(0,191,166,.15);border:1px solid rgba(0,191,166,.35);border-radius:20px;padding:4px 11px;font-size:12px;font-weight:700;color:#00BFA6;white-space:nowrap;flex-shrink:0;}
+.screen{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));}
+.hero{background:linear-gradient(150deg,#0B1F3A 0%,#163356 55%,#0f2a45 100%);padding:28px 16px 22px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:240px;height:240px;border-radius:50%;background:rgba(0,191,166,.06);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:-50px;left:-50px;width:180px;height:180px;border-radius:50%;background:rgba(245,158,11,.05);pointer-events:none;}
+.live-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(0,191,166,.15);border:1px solid rgba(0,191,166,.3);border-radius:20px;padding:5px 13px;margin-bottom:14px;}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#00BFA6;animation:blink 2s ease infinite;}
+.live-txt{font-size:11px;color:#00BFA6;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.hero-h1{font-size:clamp(22px,5vw,32px);font-weight:800;color:#fff;font-family:Georgia,serif;line-height:1.2;margin-bottom:8px;}
+.hero-p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.65;margin-bottom:22px;max-width:520px;}
+.stats-row{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:22px;}
+.stat-n{font-size:30px;font-weight:800;color:#00BFA6;font-family:Georgia,serif;line-height:1;}
+.stat-l{font-size:11px;color:rgba(255,255,255,.5);margin-top:3px;}
+.rings-row{display:flex;gap:9px;flex-wrap:wrap;}
+.ring-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:11px;flex:1 1 145px;min-width:140px;cursor:pointer;}
+.ring-card:active{background:rgba(255,255,255,.15);}
+.search-wrap{padding:14px 16px;position:relative;}
+.search-input{width:100%;padding:11px 36px 11px 40px;border-radius:12px;border:2px solid #E2E8F0;font-size:15px;background:#fff;color:#1A202C;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s;}
+.search-input:focus{outline:none;border-color:#00BFA6;box-shadow:0 0 0 3px rgba(0,191,166,.15);}
+.s-icon{position:absolute;left:28px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none;}
+.s-clear{position:absolute;right:24px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#A0AEC0;font-size:20px;padding:4px;line-height:1;}
+.sec-head{display:flex;align-items:center;justify-content:space-between;padding:0 16px;margin-bottom:11px;}
+.sec-head-title{font-size:14px;font-weight:700;}
+.sec-head-sub{font-size:12px;color:#718096;}
+.acard{background:#fff;border-radius:16px;margin:0 16px 12px;box-shadow:0 2px 10px rgba(0,0,0,.06);border:1px solid #E2E8F0;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s;}
+.acard:active{transform:scale(.985);}
+.acard-bar{height:4px;}
+.acard-body{padding:16px;}
+.acard-row{display:flex;align-items:flex-start;gap:13px;}
+.acard-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
+.acard-info{flex:1;min-width:0;}
+.badge{display:inline-flex;align-items:center;border-radius:20px;padding:2px 9px;font-size:11px;font-weight:700;}
+.acard-title{font-size:16px;font-weight:800;margin:4px 0 4px;line-height:1.25;}
+.acard-tagline{font-size:13px;color:#718096;line-height:1.5;}
+.prog-wrap{background:#E2E8F0;border-radius:4px;height:5px;overflow:hidden;margin-top:10px;}
+.prog-fill{height:100%;border-radius:4px;transition:width .9s cubic-bezier(.22,1,.36,1);}
+.prog-lbl{font-size:11px;color:#A0AEC0;margin-top:4px;}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;}
+.std-pill{border-radius:20px;padding:4px 10px;font-size:11px;font-weight:700;border:1.5px solid transparent;cursor:pointer;transition:all .15s;}
+.std-pill:active{transform:scale(.93);}
+.inst-ban{margin:0 16px 12px;background:#0B1F3A;border-radius:12px;padding:13px 15px;display:flex;gap:11px;align-items:center;}
+.inst-btn{background:#00BFA6;color:#fff;border:none;border-radius:8px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+.foot-note{margin:0 16px 24px;background:linear-gradient(135deg,#E0F7F4,#FEF9E7);border-radius:12px;padding:14px 16px;display:flex;gap:11px;border:1px solid #E2E8F0;}
+.foot-note-t{font-weight:700;font-size:13px;color:#0B1F3A;margin-bottom:3px;}
+.foot-note-s{font-size:12px;color:#718096;line-height:1.6;}
+.area-hdr{padding:22px 16px 18px;}
+.area-hdr-row{display:flex;align-items:flex-start;gap:13px;}
+.area-hdr-icon{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.area-hdr-info{flex:1;}
+.area-hdr-h{font-size:21px;font-weight:800;color:#fff;font-family:Georgia,serif;margin-top:4px;}
+.area-outcome{font-size:13px;color:rgba(255,255,255,.82);line-height:1.65;margin-top:10px;font-style:italic;}
+.tabs{display:flex;gap:4px;margin:0 16px 14px;background:#fff;border-radius:11px;padding:4px;border:1px solid #E2E8F0;}
+.tab{flex:1;padding:8px 0;border-radius:8px;font-size:13px;font-weight:700;border:none;cursor:pointer;background:transparent;color:#718096;transition:all .2s;}
+.div-lbl{display:flex;align-items:center;gap:8px;margin:0 16px 9px;font-size:11px;font-weight:700;color:#A0AEC0;letter-spacing:1.5px;text-transform:uppercase;}
+.div-line{flex:1;height:1px;background:#E2E8F0;}
+.scard{background:#fff;border-radius:12px;margin:0 16px 9px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.05);border-left:4px solid transparent;cursor:pointer;display:flex;gap:10px;align-items:flex-start;transition:transform .15s;}
+.scard:active{transform:scale(.985);}
+.scard-body{flex:1;min-width:0;}
+.scard-title{font-weight:700;font-size:15px;margin:4px 0 4px;}
+.scard-why{font-size:13px;color:#718096;line-height:1.5;}
+.scard-meta{font-size:12px;color:#A0AEC0;margin-top:7px;}
+.track-btn{border-radius:9px;padding:8px 11px;font-size:13px;font-weight:700;border:2px solid transparent;cursor:pointer;transition:all .15s;white-space:nowrap;flex-shrink:0;}
+.track-btn:active{transform:scale(.88);}
+.std-hdr{padding:22px 16px 18px;}
+.why-box{margin:0 16px 13px;border-radius:13px;padding:14px 16px;border:1px solid transparent;}
+.why-lbl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.why-txt{font-size:14px;line-height:1.7;font-style:italic;}
+.ind-box{background:#fff;border-radius:13px;margin:0 16px 13px;padding:16px;border:1px solid #E2E8F0;}
+.ind-title{font-weight:700;font-size:15px;margin-bottom:4px;}
+.ind-sub{font-size:13px;color:#718096;margin-bottom:13px;}
+.ind-row{display:flex;gap:11px;margin-bottom:11px;align-items:flex-start;}
+.ind-num{width:27px;height:27px;border-radius:7px;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ind-txt{font-size:13.5px;line-height:1.6;padding-top:3px;}
+.nav-btns{display:flex;gap:9px;margin:0 16px 24px;}
+.nav-btn{flex:1;padding:12px 13px;border-radius:10px;font-size:13px;font-weight:700;border:none;cursor:pointer;line-height:1.4;}
+.nav-btn:active{filter:brightness(.88);}
+.nav-lbl{font-size:11px;font-weight:400;display:block;margin-top:2px;opacity:.75;}
+.ov-box{background:#fff;border-radius:13px;margin:0 16px 13px;padding:15px 16px;border:1px solid #E2E8F0;}
+.ov-title{font-weight:700;font-size:14px;margin-bottom:8px;}
+.stats-2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 16px 13px;}
+.stat-box{border-radius:11px;padding:13px;text-align:center;}
+.stat-box-n{font-size:26px;font-weight:800;line-height:1;}
+.stat-box-l{font-size:12px;color:#718096;margin-top:3px;}
+.sr{background:#fff;border-radius:12px;margin:0 16px 9px;padding:13px 15px;border-left:4px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer;}
+.sr:active{transform:scale(.985);}
+@keyframes blink{0%,100%{opacity:.55;}50%{opacity:1;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.fu{animation:fadeUp .4s cubic-bezier(.22,1,.36,1) both;}
+.fi{animation:fadeIn .25s ease both;}
+@media(min-width:600px){.hero{padding:36px 28px 28px;}.rings-row{gap:12px;}.ring-card{flex:1 1 180px;}.stats-row{gap:32px;}}
+@media(prefers-reduced-motion:reduce){.fu,.fi{animation:none;}.prog-fill{transition:none;}}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:#CBD5E0;border-radius:2px;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const T=[
+ {code:"QA1",color:"#2563EB",light:"#EFF6FF",icon:"\u{1F393}"},
+ {code:"QA2",color:"#059669",light:"#ECFDF5",icon:"\u{1F91D}"},
+ {code:"QA3",color:"#7C3AED",light:"#F5F3FF",icon:"\u{1F469}\u200D\u{1F3EB}"},
+ {code:"QA4",color:"#DC2626",light:"#FEF2F2",icon:"\u{1F3DB}\uFE0F"},
+];
+
+const AREAS=[
+{id:"qa1",code:"QA1",t:0,
+ title:"Training & Assessment",
+ tagline:"Quality training that engages students and builds real-world competency.",
+ outcome:"Quality training and assessment engages VET students and enables them to attain nationally recognised, industry-relevant competencies.",
+ divisions:[
+  {title:"Division 1 \u2013 Training",standards:[
+   {id:"1.1",title:"Standard 1.1 \u2013 Engaging Training",
+    why:"Training must be well-structured, engaging and paced so students can genuinely attain skills and knowledge \u2014 not just tick boxes.",
+    outcome:"Training is engaging, well-structured and enables VET students to attain skills and knowledge consistent with the training product.",
+    indicators:[
+     "Training is consistent with the requirements of the training product.",
+     "The modes of delivery enable VET students to attain skills and knowledge consistent with the training product.",
+     "Training is structured and paced to support VET students to progress, providing sufficient time for instruction, practice, feedback and assessment.",
+     "Training techniques, activities and resources engage VET students and support their understanding.",
+     "Where the training product requires work placements or other community-based learning, necessary skills and knowledge are able to be attained in that environment."
+    ]},
+   {id:"1.2",title:"Standard 1.2 \u2013 Industry Engagement",
+    why:"Engagement with industry keeps training current and relevant \u2014 protecting the value of qualifications for students and employers.",
+    outcome:"Engagement with industry, employer and community representatives effectively informs the industry relevance of training offered by the NVR registered training organisation.",
+    indicators:[
+     "How it identifies relevant industry, employer and community representatives and seeks meaningful advice and feedback from those representatives.",
+     "It uses relevant advice and feedback to inform changes to training and assessment strategies and practices.",
+     "Training reflects current industry practice."
+    ]},
+  ]},
+  {title:"Division 2 \u2013 Assessment",standards:[
+   {id:"1.3",title:"Standard 1.3 \u2013 Assessment System Fitness",
+    why:"The assessment system must be purpose-built for each training product, with tools reviewed before use to ensure quality.",
+    outcome:"The assessment system is fit-for-purpose and consistent with the training product.",
+    indicators:[
+     "The assessment is consistent with the requirements of the training product.",
+     "Assessment tools are reviewed prior to use to ensure assessment can be conducted consistently with the principles of assessment and rules of evidence set out under Standard 1.4.",
+     "The outcomes of any such reviews inform any necessary changes to assessment tools."
+    ]},
+   {id:"1.4",title:"Standard 1.4 \u2013 Fair & Accurate Assessment",
+    why:"Every student deserves assessment that is fair, flexible, valid and reliable \u2014 based on clear evidence of genuine competency.",
+    outcome:"The assessment system ensures assessment is conducted in a way that is fair and appropriate and enables accurate assessment judgement of VET student competency.",
+    indicators:[
+     "Fairness \u2013 assessment accommodates the needs of the VET student, including implementing reasonable adjustments where appropriate and enabling reassessment where necessary.",
+     "Flexibility \u2013 assessment is appropriate to the context, training product and VET student, and assesses the VET student's skills and knowledge relevant to the training product, regardless of how or where acquired.",
+     "Validity \u2013 assessment includes practical application components that enable the VET student to demonstrate the relevant skills and knowledge in a practical setting.",
+     "Reliability \u2013 assessment evidence is interpreted consistently by assessors and the outcomes of assessment are comparable irrespective of which assessor is conducting the assessment.",
+     "Validity (rules of evidence) \u2013 assessment evidence is adequate, such that the assessor can be reasonably assured that the VET student possesses the skills and knowledge described in the training product.",
+     "Sufficiency \u2013 the quality, quantity and relevance of assessment evidence enables the assessor to make an informed judgement of the VET student's competency.",
+     "Authenticity \u2013 the assessor is assured that a VET student's assessment evidence is the original and genuine work of that VET student.",
+     "Currency \u2013 the assessment evidence demonstrates the VET student's current skills and knowledge."
+    ]},
+   {id:"1.5",title:"Standard 1.5 \u2013 Validation of Assessment",
+    why:"Validation is the quality assurance mechanism for assessment \u2014 ensuring consistency, integrity and compliance with the instrument.",
+    outcome:"The assessment system is quality assured by appropriately skilled and credentialled persons through a regular process of validating assessment practices and judgements.",
+    indicators:[
+     "Validation of assessment practices and judgements ensures the assessment system produces judgements consistent with the training product and compliant with this instrument.",
+     "Every training product on scope is validated at least once every five years, and more frequently where risks to training outcomes arise, the training product changes, or relevant feedback is received.",
+     "A risk-based approach \u2014 informed by risks, changes to the training product or feedback \u2014 determines: (a) which components of the assessment system are validated; and (b) the sample size of assessments to be validated.",
+     "For AQF qualifications or skill sets from the Training and Education Training Package enabling assessment judgements (per Credential Policy): validated once the first cohort completes training; and by a person who is independent and not employed or subcontracted by the organisation.",
+     "Validation is undertaken by one or more people who collectively have: industry competencies and skills relevant to the training product; a practical understanding of current industry practices; and a credential for validation specified in the Credential Policy.",
+     "The outcome of an assessment validation is not solely determined by a person who has designed or delivered the training or assessment.",
+     "How outcomes of an assessment validation are used to inform changes to the assessment system."
+    ]},
+  ]},
+  {title:"Division 3 \u2013 Recognition of Prior Learning & Credit Transfer",standards:[
+   {id:"1.6",title:"Standard 1.6 \u2013 Recognition of Prior Learning",
+    why:"RPL honours what students already know and can do. It must be rigorous, fair and documented \u2014 maintaining training product integrity.",
+    outcome:"VET students with prior skills, knowledge and competencies are supported to seek recognition of prior learning to progress through the relevant training product.",
+    indicators:[
+     "VET students are offered opportunities to seek recognition of prior learning and are made aware of the organisation's policies for seeking recognition of prior learning.",
+     "Decisions relating to recognition of prior learning are based on evidence of prior skills, learning and experience, and are undertaken in accordance with the organisation's assessment system.",
+     "Decisions relating to recognition of prior learning are documented and decided in a way that is fair, transparent, consistent amongst VET students, and maintains the integrity of the training product."
+    ]},
+   {id:"1.7",title:"Standard 1.7 \u2013 Credit Transfer",
+    why:"Students who have already completed equivalent training must not repeat it. Credit transfer decisions must be evidence-based and consistent.",
+    outcome:"VET students who have completed an equivalent training product are supported to obtain a credit transfer.",
+    indicators:[
+     "VET students are offered opportunities to seek credit transfer and are made aware of the organisation's policies for seeking credit transfer.",
+     "Decisions relating to credit transfer are based on evidence of prior completion of an equivalent training product demonstrated by AQF certification documentation or an authenticated VET transcript (unless prevented by licensing or regulatory requirements of the training product).",
+     "Decisions relating to credit transfer are documented and decided in a way that is fair, transparent, consistent amongst VET students, and maintains the integrity of the training product."
+    ]},
+  ]},
+  {title:"Division 4 \u2013 Facilities, Resources & Equipment",standards:[
+   {id:"1.8",title:"Standard 1.8 \u2013 Fit-for-Purpose Resources",
+    why:"Without safe, suitable and accessible facilities and equipment, students cannot attain the skills the training product requires.",
+    outcome:"Facilities, resources and equipment for each training product are fit-for-purpose, safe, accessible and sufficient.",
+    indicators:[
+     "How it identifies the facilities, resources and equipment required to deliver the training product, including how it identifies which will be provided by third parties instead of the organisation.",
+     "Where facilities, resources and equipment are provided by the organisation or third parties \u2014 how the organisation ensures they are, and will continue to be, suitable and safe for VET students; and that VET students have access to what they need to participate in training and assessment.",
+     "It has documented strategies and procedures in place to identify and manage risks associated with VET students using facilities, resources and equipment when undertaking work-integrated learning, work placements, or other community-based learning."
+    ]},
+  ]},
+ ]},
+{id:"qa2",code:"QA2",t:1,
+ title:"VET Student Support",
+ tagline:"Students treated fairly \u2014 informed, supported and protected at every step.",
+ outcome:"VET students are treated fairly and are properly informed, supported and protected.",
+ divisions:[
+  {title:"Division 1 \u2013 Information",standards:[
+   {id:"2.1",title:"Standard 2.1 \u2013 Clear & Accurate Information",
+    why:"Students must know exactly what they are signing up for \u2014 before they sign up. Transparency builds trust and prevents harm.",
+    outcome:"VET students have access to clear and accurate information concerning the organisation, the relevant training product, and students are made aware of any changes that may affect them.",
+    indicators:[
+     "All information provided to VET students by the organisation or any third parties is clear, accurate and current.",
+     "How it identifies which information VET students require prior to their enrolment and how that information is communicated to VET students prior to their enrolment.",
+     "Easily accessible: training product code and title, duration, modes of delivery, delivery location, commencement dates, scheduling, requirements to commence or complete the training product, whether any licensing requirements apply, and details of any third party arrangements.",
+     "Easily accessible: training support services and wellbeing support services available to the VET student, and how the student can access those services.",
+     "Easily accessible: all fees, costs and charges associated with the training product, including payment terms, any applicable refund policies and the availability of any relevant government training entitlements and subsidies.",
+     "Easily accessible: any obligations or liabilities imposed on VET students, including requirements to acquire materials, equipment or IT; costs and processes for withdrawing from training; costs and processes for obtaining a Student Identifier; and any requirements for work placements.",
+     "The organisation provides all VET students with documentation prior to enrolment (or before any fees are required to be paid) which sets out: the training which will be provided; all fees, costs and charges; and any obligations or liabilities imposed on the VET student.",
+     "It informs VET students, as soon as practicable, of any changes to training products or the organisation's operations that may affect VET students, including any changes relating to the transition of superseded, deleted, or expired training products."
+    ]},
+   {id:"2.2",title:"Standard 2.2 \u2013 Pre-Enrolment Suitability Advice",
+    why:"Enrolment advice must be personalised \u2014 considering each prospective student's skills, LLN proficiency and digital literacy before they commit.",
+    outcome:"VET students are advised, prior to enrolment, about the suitability of the training product for them, taking into account the student's skills and competencies.",
+    indicators:[
+     "Taking into account the requirements of the training product \u2014 it has procedures in place to review, prior to enrolment, the skills and competencies of prospective VET students, including their language, literacy and numeracy (LLN) proficiency and digital literacy.",
+     "Based upon the outcome of the review \u2014 it provides advice to each prospective VET student about whether the training product is suitable for them."
+    ]},
+  ]},
+  {title:"Division 2 \u2013 Training Support",standards:[
+   {id:"2.3",title:"Standard 2.3 \u2013 Access to Support",
+    why:"Students must be able to reach trainers, assessors and support staff throughout their training \u2014 not just at enrolment.",
+    outcome:"VET students have access to support services, trainers and assessors and other staff to support their progress throughout the training product.",
+    indicators:[
+     "How it determines the training support services to be provided to each VET student and how it makes these training support services available to each VET student.",
+     "VET students have access to trainers, assessors and other staff who are responsible for supporting the VET student.",
+     "VET students are informed by the organisation about how and when they can access trainers, assessors and other staff who are responsible for supporting the VET student.",
+     "Queries from VET students are responded to in a timely manner."
+    ]},
+   {id:"2.4",title:"Standard 2.4 \u2013 Reasonable Adjustments for Disability",
+    why:"Students with disability have the right to participate in training and assessment on an equal basis. Reasonable adjustments are not optional.",
+    outcome:"Reasonable adjustments are made to support VET students with disability to access and participate in training and assessment on an equal basis.",
+    indicators:[
+     "VET students are supported to disclose their disability, if the VET student wishes to do so.",
+     "Reasonable adjustments are made for VET students with disability where appropriate.",
+     "Where reasonable adjustments are not appropriate or possible, the reasons why are communicated to the VET student as soon as reasonably practicable."
+    ]},
+  ]},
+  {title:"Division 3 \u2013 Diversity & Inclusion",standards:[
+   {id:"2.5",title:"Standard 2.5 \u2013 Inclusive Learning Environment",
+    why:"Every student \u2014 regardless of background \u2014 must feel safe, respected and culturally included in the learning environment.",
+    outcome:"The learning environment promotes and supports the diversity of VET students.",
+    indicators:[
+     "It fosters a safe and inclusive learning environment for VET students.",
+     "It fosters a culturally safe learning environment for First Nations people."
+    ]},
+  ]},
+  {title:"Division 4 \u2013 Wellbeing",standards:[
+   {id:"2.6",title:"Standard 2.6 \u2013 Student Wellbeing",
+    why:"RTOs must proactively identify the wellbeing needs of their specific student cohort \u2014 not assume one-size-fits-all support is sufficient.",
+    outcome:"The wellbeing needs of the VET student cohort are identified and strategies are put in place to support these needs.",
+    indicators:[
+     "It identifies, by reference to the training product content, the wellbeing needs of the VET student cohort and appropriate wellbeing support services.",
+     "It advises the VET student cohort of the availability of wellbeing support services, and any organisation students can contact, or additional action students can take to support their wellbeing."
+    ]},
+  ]},
+  {title:"Division 5 \u2013 Feedback, Complaints & Appeals",standards:[
+   {id:"2.7",title:"Standard 2.7 \u2013 Complaints Management",
+    why:"A genuine complaints system builds trust, addresses harm and drives improvement. It must be accessible, fair and transparent.",
+    outcome:"Feedback and complaints management addresses concerns and informs continuous improvement of the NVR registered training organisation.",
+    indicators:[
+     "It operates a complaints management system that: allows feedback and complaints about the organisation, any third parties, and any person employed or contracted by the organisation; ensures all parties are afforded procedural fairness; identifies reasonable timeframes for responding to and resolving complaints; and provides avenues for further action where complaints are not resolved.",
+     "Information about how to provide feedback and make complaints through the complaints management system is publicly available and easily accessible by VET students.",
+     "VET students are supported to provide feedback and make complaints.",
+     "Outcomes of complaints are documented by the organisation and communicated to all parties to the complaint.",
+     "Feedback and complaints are used by the organisation to inform continuous improvement."
+    ]},
+   {id:"2.8",title:"Standard 2.8 \u2013 Appeals Management",
+    why:"When a decision adversely affects a student, they have a right to appeal \u2014 including to an independent party \u2014 at no or low cost.",
+    outcome:"Effective appeal processes are available to VET students where decisions of the NVR registered training organisation or a third party adversely affect the student.",
+    indicators:[
+     "It operates an appeals management system that: allows VET students to appeal decisions of the organisation, any third parties, and any person employed or contracted by the organisation, where those decisions adversely affect the student; ensures all parties to the appeal are afforded procedural fairness; specifies reasonable timeframes for actioning appeals; and provides avenues for review by an independent party if requested by the appellant (at no or low cost to the appellant).",
+     "Information about how to appeal an adverse decision through the appeals management system is publicly available and easily accessible by VET students.",
+     "Outcomes of appeals are documented by the organisation and communicated to the appellant.",
+     "The outcomes of appeals are used by the organisation to inform continuous improvement."
+    ]},
+  ]},
+ ]},
+{id:"qa3",code:"QA3",t:2,
+ title:"VET Workforce",
+ tagline:"Qualified, skilled trainers and assessors committed to professional growth.",
+ outcome:"VET students are trained, assessed and supported by people who are qualified, skilled and committed to professional development.",
+ divisions:[
+  {title:"Division 1 \u2013 VET Workforce Management",standards:[
+   {id:"3.1",title:"Standard 3.1 \u2013 Workforce Management",
+    why:"Workforce numbers and professional development must match the services delivered \u2014 quality cannot be delivered without capable, supported staff.",
+    outcome:"The workforce is effectively managed to ensure appropriate staffing to deliver services.",
+    indicators:[
+     "How it ensures the number of trainers, assessors and other staff are appropriate for the delivery of the services it offers.",
+     "It facilitates access to continuing professional development opportunities to enable staff of the organisation to effectively perform their role."
+    ]},
+  ]},
+  {title:"Division 2 \u2013 Trainer & Assessor Competencies",standards:[
+   {id:"3.2",title:"Standard 3.2 \u2013 Training & Assessment Credentials",
+    why:"Only credentialled people may deliver training and assessment. Systems must ensure those working under direction do not make solo assessment judgements.",
+    outcome:"Training and assessment is delivered to VET students by credentialled people with current skills and knowledge in training and assessment.",
+    indicators:[
+     "Training and assessment is only delivered by persons who hold the appropriate credentials for the delivery of training and assessment as specified in the Credential Policy.",
+     "Where the Credential Policy permits a person to deliver any training or assessment under direction \u2014 the organisation has systems in place that ensure the person does not make assessment judgements and is delivering quality training and assessment.",
+     "How it ensures all trainers and assessors undertake continuing professional development to maintain current skills and knowledge in training and assessment, including skills and knowledge relating to engaging and supporting VET students."
+    ]},
+   {id:"3.3",title:"Standard 3.3 \u2013 Industry Skills & Knowledge",
+    why:"Trainers must hold current industry competencies at least at the level of the training product \u2014 and maintain them. Industry experts must work under direction.",
+    outcome:"Training and assessment is delivered by persons with current industry skills and knowledge relevant to the training product.",
+    indicators:[
+     "All persons delivering training or assessment have industry competencies, skills and knowledge that are relevant to, and at least to the level of, the training product being delivered or assessed; and maintain an understanding of current industry practices relevant to the training or assessment being delivered.",
+     "Where it engages experts for the purposes of delivering training, it does so: by reference to the requirements of the training product or the specific VET student cohort; and in response to a specific need for the expert to be engaged.",
+     "It has a system in place for ensuring: experts have directly relevant industry competencies, skills, knowledge and specialised expertise; experts are only authorised to work under direction of a person with appropriate credentials as specified in the Credential Policy; where the expert is involved in assessment judgement \u2014 they conduct the assessment alongside the trainer or assessor; and the training or assessment the expert is involved in delivering is subject to oversight by the organisation."
+    ]},
+  ]},
+ ]},
+{id:"qa4",code:"QA4",t:3,
+ title:"Governance",
+ tagline:"Integrity, accountability, risk management and continuous improvement.",
+ outcome:"Effective governance and a commitment to continuous improvement supports the quality and integrity of VET delivery.",
+ divisions:[
+  {title:"Division 1 \u2013 Leadership & Accountability",standards:[
+   {id:"4.1",title:"Standard 4.1 \u2013 Integrity & Accountability",
+    why:"Governing persons set the tone. They must be fit and proper, make informed decisions, and lead a culture of integrity and fairness.",
+    outcome:"An NVR registered training organisation operates with integrity and maintains accountability for the delivery of quality services.",
+    indicators:[
+     "The organisation and its governing persons are fit and proper persons, having regard to the Fit and Proper Person Requirements made under section 186 of the Act, as in force from time to time.",
+     "Its governing persons are suitable persons to oversee the operation of the organisation.",
+     "Its governing persons act diligently and make informed decisions which facilitate compliance with this instrument and any other instrument made under section 185 of the Act, as in force from time to time.",
+     "Its governing persons lead a culture of integrity, fairness and transparency in the organisation's delivery of services."
+    ]},
+   {id:"4.2",title:"Standard 4.2 \u2013 Roles & Responsibilities",
+    why:"Everyone in the organisation \u2014 and all third parties \u2014 must clearly understand their obligations. Ambiguity in roles leads to compliance gaps.",
+    outcome:"Roles and responsibilities of NVR registered training organisation staff and third parties are clearly defined and understood.",
+    indicators:[
+     "It supports staff members to understand the components of this instrument and any other instrument made under section 185 of the Act, which are relevant to each staff member's role.",
+     "It informs staff members of any changes to regulatory or legislative requirements that may affect the organisation's delivery of services.",
+     "It has a system in place for ensuring any third parties meet the requirements of this instrument and any other instrument made under section 185 of the Act, and are aware of their obligations under these instruments.",
+     "The roles and responsibilities of persons engaged by the organisation are well-understood and documented, ensuring accountable decision-making."
+    ]},
+  ]},
+  {title:"Division 2 \u2013 Risk Management",standards:[
+   {id:"4.3",title:"Standard 4.3 \u2013 Risk Management",
+    why:"Risks to students, staff and the organisation \u2014 including financial risks, conflicts of interest and child safety \u2014 must be actively identified and managed.",
+    outcome:"Any risks to VET students, staff and the organisation itself are identified and managed.",
+    indicators:[
+     "It identifies, manages and reviews risks to VET students, staff and the organisation.",
+     "How the financial position, financial performance and cashflows of the organisation are managed, monitored and understood by governing persons. (Note: RTOs must also comply with the Financial Viability Risk Assessment Requirements under section 158 of the Act.)",
+     "It has a system for identifying, managing and disclosing any real or apparent conflicts of interest.",
+     "Where it offers training or assessment to VET students aged under 18 \u2014 risks to their safety and wellbeing are identified and managed: by having regard to the training content and modes of delivery; and in accordance with the National Principles for Child Safe Organisations, as in force from time to time."
+    ]},
+  ]},
+  {title:"Division 3 \u2013 Continuous Improvement",standards:[
+   {id:"4.4",title:"Standard 4.4 \u2013 Continuous Improvement",
+    why:"Systematic monitoring and evaluation \u2014 drawing on data from students, staff, industry and regulators \u2014 drives genuine continuous improvement.",
+    outcome:"An NVR registered training organisation undertakes systematic monitoring and evaluation of the organisation to support quality delivery and the continuous improvement of services.",
+    indicators:[
+     "It has a system in place for monitoring and evaluating its performance with the requirements set out in this instrument and any other instrument made under section 185 of the Act, as in force from time to time.",
+     "How outcomes derived from monitoring and evaluating its performance are used to inform continuous improvement.",
+     "It has mechanisms in place to lawfully collect and analyse data including any feedback received from VET students, staff, industry, VET regulators, State and Territory training authorities and employers of current or former VET students."
+    ]},
+  ]},
+ ]},
+];
+
+const ALL=AREAS.flatMap(a=>a.divisions.flatMap(d=>d.standards.map(s=>({...s,area:a,theme:T[a.t]}))));
+let S={view:'home',area:null,std:null,search:'',tab:'standards',checked:{},installPrompt:null};
+function pctOf(code){const st=ALL.filter(s=>s.area.code===code);const n=st.filter(s=>S.checked[s.id]).length;return{pct:Math.round(n/st.length*100),n,total:st.length};}
+function totalPct(){return Math.round(Object.keys(S.checked).length/ALL.length*100);}
+function el(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  if(attrs)Object.entries(attrs).forEach(([k,v])=>{
+    if(k==='class')e.className=v;
+    else if(k==='style')e.style.cssText=v;
+    else if(k.startsWith('on'))e.addEventListener(k.slice(2).toLowerCase(),v);
+    else e.setAttribute(k,v);
+  });
+  kids.flat(9).forEach(c=>{if(c==null)return;e.appendChild(typeof c==='string'?document.createTextNode(c):c);});
+  return e;
+}
+function ring(p,color,size,stroke,inner){
+  const r=(size-stroke)/2,ci=2*Math.PI*r,off=ci-(p/100)*ci;
+  const w=el('div',{style:`position:relative;width:${size}px;height:${size}px;flex-shrink:0;`});
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('width',size);svg.setAttribute('height',size);svg.style.transform='rotate(-90deg)';
+  const mk=(s,o={})=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',size/2);c.setAttribute('cy',size/2);c.setAttribute('r',r);c.setAttribute('fill','none');c.setAttribute('stroke',s);c.setAttribute('stroke-width',stroke);Object.entries(o).forEach(([k,v])=>c.setAttribute(k,v));return c;};
+  svg.appendChild(mk('rgba(255,255,255,0.18)'));
+  const fg=mk(color,{'stroke-linecap':'round','stroke-dasharray':ci,'stroke-dashoffset':ci});
+  fg.style.transition='stroke-dashoffset 1.3s cubic-bezier(.22,1,.36,1)';
+  svg.appendChild(fg);w.appendChild(svg);
+  w.appendChild(el('div',{style:`position:absolute;inset:0;display:flex;align-items:center;justify-content:center;`},inner));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>fg.setAttribute('stroke-dashoffset',off)));
+  return w;
+}
+function render(){
+  const app=document.getElementById('app');app.innerHTML='';
+  const scr=el('div',{class:'screen fi'});
+  if(S.view==='home')renderHome(scr);
+  else if(S.view==='area')renderArea(scr);
+  else renderStd(scr);
+  app.appendChild(buildTopbar());app.appendChild(scr);
+}
+function buildTopbar(){
+  const bar=el('div',{class:'topbar'});
+  const isHome=S.view==='home',isStd=S.view==='standard';
+  if(!isHome){
+    bar.appendChild(el('button',{class:'back-btn',onClick:()=>{
+      if(isStd){S.view='area';S.std=null;}else{S.view='home';S.area=null;S.search='';}render();
+    }},isStd?'\u2190 '+S.area.code:'\u2190 Home'));
+  }
+  bar.appendChild(el('div',{class:'topbar-logo'},'\uD83D\uDCCB'));
+  const mid=el('div',{class:'topbar-info'});
+  if(isHome){mid.appendChild(el('div',{class:'topbar-title'},'RTO Standards 2025'));mid.appendChild(el('div',{class:'topbar-sub'},'F2025L00354 \u00B7 Effective 1 July 2025'));}
+  else if(S.view==='area'){mid.appendChild(el('div',{class:'topbar-title'},S.area.title));mid.appendChild(el('div',{class:'topbar-sub'},S.area.code+' \u00B7 Quality Area'));}
+  else{mid.appendChild(el('div',{class:'topbar-title'},'Standard '+S.std.id));mid.appendChild(el('div',{class:'topbar-sub'},S.std.area.code+' \u00B7 '+T[S.std.area.t].icon));}
+  bar.appendChild(mid);
+  if(isHome)bar.appendChild(el('div',{class:'pct-pill'},totalPct()+'% tracked'));
+  return bar;
+}
+function renderHome(scr){
+  const hero=el('div',{class:'hero fu'});
+  const badge=el('div',{class:'live-badge'});badge.appendChild(el('div',{class:'live-dot'}));badge.appendChild(el('span',{class:'live-txt'},'Live from 1 July 2025'));
+  hero.appendChild(badge);
+  hero.appendChild(el('h1',{class:'hero-h1'},'2025 Standards for RTOs'));
+  hero.appendChild(el('p',{class:'hero-p'},'Official compliance reference \u2014 all 16 Outcome Standards from F2025L00354, verbatim from legislation. Navigate, understand and track your RTO\'s progress across all four Quality Areas.'));
+  const sr=el('div',{class:'stats-row'});
+  [{v:16,l:'Outcome Standards'},{v:4,l:'Quality Areas'},{v:3,l:'Components'},{v:60,l:'Performance Indicators'}].forEach(({v,l},i)=>{
+    const b=el('div');const n=el('div',{class:'stat-n'},'0');b.appendChild(n);b.appendChild(el('div',{class:'stat-l'},l));sr.appendChild(b);
+    setTimeout(()=>{let c=0;const s=()=>{c+=Math.ceil(v/18);if(c>=v){n.textContent=v;return;}n.textContent=c;requestAnimationFrame(s);};requestAnimationFrame(s);},200+i*100);
+  });
+  hero.appendChild(sr);
+  const rr=el('div',{class:'rings-row'});
+  AREAS.forEach(a=>{
+    const th=T[a.t],{pct:p}=pctOf(a.code);
+    const card=el('div',{class:'ring-card',onClick:()=>{S.view='area';S.area=a;S.tab='standards';render();}});
+    card.appendChild(ring(p,'white',50,5,el('span',{style:'font-size:18px;'},th.icon)));
+    const inf=el('div');
+    inf.appendChild(el('div',{style:`font-size:10px;font-weight:700;color:${th.color};letter-spacing:1px;text-transform:uppercase;`},a.code));
+    inf.appendChild(el('div',{style:'font-size:12px;color:white;font-weight:600;line-height:1.3;margin-top:2px;'},a.title));
+    inf.appendChild(el('div',{style:'font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;'},p+'% tracked'));
+    card.appendChild(inf);rr.appendChild(card);
+  });
+  hero.appendChild(rr);scr.appendChild(hero);
+  const sw=el('div',{class:'search-wrap'});
+  sw.appendChild(el('span',{class:'s-icon'},'\uD83D\uDD0D'));
+  const inp=el('input',{class:'search-input',type:'text',placeholder:'Search standards, indicators\u2026',value:S.search});
+  const clr=el('button',{class:'s-clear',style:'display:'+(S.search?'block':'none'),onClick:()=>{S.search='';inp.value='';clearSR(scr);clr.style.display='none';}},'×');
+  inp.addEventListener('input',e=>{S.search=e.target.value;clr.style.display=S.search?'block':'none';doSearch(scr,S.search);});
+  sw.appendChild(inp);sw.appendChild(clr);scr.appendChild(sw);
+  if(S.search.length>1){doSearch(scr,S.search);return;}
+  if(S.installPrompt){
+    const b=el('div',{class:'inst-ban'});
+    b.appendChild(el('div',{style:'flex:1;'},el('div',{style:'font-size:13px;font-weight:700;color:white;margin-bottom:2px;'},'Install as an app'),el('div',{style:'font-size:12px;color:rgba(255,255,255,.5);'},'Works offline \u00B7 Home screen shortcut')));
+    b.appendChild(el('button',{class:'inst-btn',onClick:async()=>{S.installPrompt.prompt();await S.installPrompt.userChoice;S.installPrompt=null;render();}},'Install'));
+    scr.appendChild(b);
+  }
+  const sh=el('div',{class:'sec-head'});
+  sh.appendChild(el('div',{class:'sec-head-title'},'Quality Areas'));
+  sh.appendChild(el('div',{class:'sec-head-sub'},Object.keys(S.checked).length+'/'+ALL.length+' tracked'));
+  scr.appendChild(sh);
+  AREAS.forEach((a,i)=>{
+    const th=T[a.t],{pct:p,n:chk,total:tot}=pctOf(a.code);
+    const card=el('div',{class:'acard fu',style:`animation-delay:${i*70}ms;`,onClick:()=>{S.view='area';S.area=a;S.tab='standards';render();}});
+    card.appendChild(el('div',{class:'acard-bar',style:`background:${th.color};`}));
+    const body=el('div',{class:'acard-body'});
+    const row=el('div',{class:'acard-row'});
+    row.appendChild(el('div',{class:'acard-icon',style:`background:${th.light};`},th.icon));
+    const info=el('div',{class:'acard-info'});
+    const br=el('div',{style:'display:flex;align-items:center;gap:7px;margin-bottom:3px;'});
+    br.appendChild(el('span',{class:'badge',style:`background:${th.light};color:${th.color};`},a.code));
+    br.appendChild(el('span',{style:'font-size:12px;color:#A0AEC0;'},tot+' standards'));
+    info.appendChild(br);info.appendChild(el('div',{class:'acard-title'},a.title));info.appendChild(el('div',{class:'acard-tagline'},a.tagline));
+    const pw=el('div',{class:'prog-wrap'});const pf=el('div',{class:'prog-fill',style:`width:0%;background:${th.color};`});pw.appendChild(pf);info.appendChild(pw);
+    setTimeout(()=>{pf.style.width=p+'%';},80);
+    info.appendChild(el('div',{class:'prog-lbl'},chk+'/'+tot+' tracked \u00B7 '+p+'%'));
+    const pills=el('div',{class:'pill-row'});
+    ALL.filter(s=>s.area.code===a.code).forEach(s=>{
+      const done=S.checked[s.id];
+      pills.appendChild(el('span',{class:'std-pill',style:`background:${done?th.color:th.light};color:${done?'white':th.color};border-color:${th.color}22;`,
+        onClick:(e)=>{e.stopPropagation();openStd(s,a);}},'\u200B'+(done?'\u2713 ':'')+s.id));
+    });
+    info.appendChild(pills);row.appendChild(info);body.appendChild(row);card.appendChild(body);scr.appendChild(card);
+  });
+  scr.appendChild(el('div',{class:'foot-note'},
+    el('span',{style:'font-size:22px;flex-shrink:0;'},'\uD83D\uDCCC'),
+    el('div',{},el('div',{class:'foot-note-t'},'Three components make up the 2025 Standards'),el('div',{class:'foot-note-s'},'This app covers the 16 Outcome Standards (F2025L00354). The Compliance Requirements and the Credential Policy (TGA) are separate instruments.'))
+  ));
+}
+function doSearch(scr,q){
+  clearSR(scr);if(!q||q.length<2)return;
+  const res=ALL.filter(s=>s.id.includes(q)||s.title.toLowerCase().includes(q.toLowerCase())||s.outcome.toLowerCase().includes(q.toLowerCase())||s.indicators.some(i=>i.toLowerCase().includes(q.toLowerCase())));
+  const wrap=el('div',{class:'sr-wrap'});
+  wrap.appendChild(el('div',{style:'padding:0 16px;font-size:13px;color:#718096;margin-bottom:10px;'},res.length+' result'+(res.length!==1?'s':'')));
+  if(!res.length)wrap.appendChild(el('div',{style:'text-align:center;padding:32px 16px;color:#A0AEC0;'},'No standards match "'+q+'"'));
+  res.forEach((s,i)=>{
+    const th=s.theme;
+    const card=el('div',{class:'sr fu',style:`animation-delay:${i*40}ms;border-left-color:${th.color};`,onClick:()=>openStd(s,s.area)});
+    const br=el('div',{style:'display:flex;align-items:center;gap:7px;margin-bottom:4px;'});
+    br.appendChild(el('span',{class:'badge',style:`background:${th.light};color:${th.color};`},s.area.code+' \u00B7 '+s.id));
+    if(S.checked[s.id])br.appendChild(el('span',{style:'font-size:12px;color:#059669;font-weight:600;'},'\u2713'));
+    card.appendChild(br);card.appendChild(el('div',{style:'font-weight:700;font-size:15px;'},s.title));
+    card.appendChild(el('div',{style:'font-size:13px;color:#718096;margin-top:3px;line-height:1.5;'},s.outcome));
+    wrap.appendChild(card);
+  });
+  scr.appendChild(wrap);
+}
+function clearSR(scr){Array.from(scr.querySelectorAll('.sr-wrap')).forEach(e=>e.remove());}
+function renderArea(scr){
+  const a=S.area,th=T[a.t],{pct:p,n:chk,total:tot}=pctOf(a.code);
+  const hdr=el('div',{class:'area-hdr fu',style:`background:linear-gradient(135deg,${th.color} 0%,${th.color}cc 100%);`});
+  const row=el('div',{class:'area-hdr-row'});
+  row.appendChild(el('div',{class:'area-hdr-icon'},th.icon));
+  const inf=el('div',{class:'area-hdr-info'});
+  const br=el('div',{style:'display:flex;align-items:center;gap:7px;margin-bottom:3px;'});
+  br.appendChild(el('span',{class:'badge',style:'background:rgba(255,255,255,.2);color:white;'},a.code));
+  br.appendChild(el('span',{style:'font-size:12px;color:rgba(255,255,255,.6);'},'Quality Area'));
+  inf.appendChild(br);inf.appendChild(el('div',{class:'area-hdr-h'},a.title));
+  row.appendChild(inf);row.appendChild(ring(p,'white',52,5,el('span',{style:'font-size:12px;font-weight:800;color:white;'},p+'%')));
+  hdr.appendChild(row);hdr.appendChild(el('p',{class:'area-outcome'},a.outcome));scr.appendChild(hdr);
+  const tabs=el('div',{class:'tabs'});
+  ['overview','standards'].forEach(tab=>{
+    tabs.appendChild(el('button',{class:`tab${S.tab===tab?' active':''}`,style:S.tab===tab?`background:${th.color};color:white;`:'',onClick:()=>{S.tab=tab;render();}},tab.charAt(0).toUpperCase()+tab.slice(1)));
+  });
+  scr.appendChild(tabs);
+  if(S.tab==='overview'){
+    scr.appendChild(el('div',{class:'ov-box',style:`border-left:4px solid ${th.color};`},el('div',{class:'ov-title',style:`color:${th.color};`},'Quality Area Outcome'),el('p',{style:'font-size:13.5px;line-height:1.7;'},a.outcome)));
+    const g=el('div',{class:'stats-2'});
+    [{n:tot,l:'Standards',c:th.color,bg:th.light},{n:p+'%',l:'Tracked',c:'#00BFA6',bg:'#E0F7F4'}].forEach(({n,l,c,bg})=>{
+      g.appendChild(el('div',{class:'stat-box',style:`background:${bg};`},el('div',{class:'stat-box-n',style:`color:${c};`},String(n)),el('div',{class:'stat-box-l'},l)));
+    });
+    scr.appendChild(g);
+    scr.appendChild(el('div',{style:'font-weight:700;font-size:14px;padding:0 16px;margin-bottom:10px;'},'Divisions within this Quality Area'));
+    a.divisions.forEach(div=>{
+      const box=el('div',{class:'ov-box'});
+      box.appendChild(el('div',{style:'font-size:11px;font-weight:700;color:#A0AEC0;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;'},div.title));
+      const pr=el('div',{style:'display:flex;flex-wrap:wrap;gap:6px;'});
+      div.standards.forEach(s=>{
+        const done=S.checked[s.id];
+        pr.appendChild(el('button',{style:`background:${done?th.color:'white'};color:${done?'white':th.color};border:2px solid ${th.color};border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;`,onClick:()=>openStd(s,a)},(done?'\u2713 ':'')+s.id));
+      });
+      box.appendChild(pr);scr.appendChild(box);
+    });
+  }else{
+    a.divisions.forEach((div,di)=>{
+      const dl=el('div',{class:'div-lbl'});
+      dl.appendChild(el('div',{class:'div-line'}));dl.appendChild(document.createTextNode(div.title));dl.appendChild(el('div',{class:'div-line'}));scr.appendChild(dl);
+      div.standards.forEach((s,si)=>{
+        const done=S.checked[s.id];
+        const card=el('div',{class:'scard fu',style:`animation-delay:${(di*3+si)*55}ms;border-left-color:${th.color};`,onClick:()=>openStd(s,a)});
+        const body=el('div',{class:'scard-body'});
+        const br2=el('div',{style:'display:flex;align-items:center;gap:7px;margin-bottom:3px;'});
+        br2.appendChild(el('span',{class:'badge',style:`background:${th.light};color:${th.color};`},s.id));
+        if(done)br2.appendChild(el('span',{style:'font-size:12px;color:#059669;font-weight:600;'},'\u2713 Tracked'));
+        body.appendChild(br2);body.appendChild(el('div',{class:'scard-title'},s.title));body.appendChild(el('div',{class:'scard-why'},s.why));
+        body.appendChild(el('div',{class:'scard-meta'},s.indicators.length+' performance indicators \u2192'));
+        card.appendChild(body);
+        card.appendChild(el('button',{class:'track-btn',style:`background:${done?th.color:'white'};color:${done?'white':th.color};border-color:${th.color};`,onClick:(e)=>{e.stopPropagation();toggle(s.id);}},(done?'\u2713':'\uFF0B')));
+        scr.appendChild(card);
+      });
+    });
+  }
+  scr.appendChild(el('div',{style:'height:8px;'}));
+}
+function openStd(s,a){S.view='standard';S.std={...s,area:a,theme:T[a.t]};S.area=a;render();}
+function toggle(id){S.checked={...S.checked,[id]:!S.checked[id]};if(!S.checked[id])delete S.checked[id];render();}
+function renderStd(scr){
+  const s=S.std,th=s.theme,done=S.checked[s.id];
+  const hdr=el('div',{class:'std-hdr fu',style:`background:linear-gradient(135deg,${th.color} 0%,${th.color}bb 100%);`});
+  const br=el('div',{style:'display:flex;align-items:center;gap:7px;margin-bottom:8px;flex-wrap:wrap;'});
+  br.appendChild(el('span',{class:'badge',style:'background:rgba(255,255,255,.2);color:white;'},s.id));
+  br.appendChild(el('span',{class:'badge',style:'background:rgba(255,255,255,.12);color:white;'},th.icon+' '+s.area.code));
+  if(done)br.appendChild(el('span',{class:'badge',style:'background:rgba(255,255,255,.15);color:white;'},'\u2713 Tracked'));
+  hdr.appendChild(br);
+  hdr.appendChild(el('h2',{style:'font-size:19px;font-weight:800;color:white;font-family:Georgia,serif;margin-bottom:8px;line-height:1.25;'},s.title));
+  hdr.appendChild(el('p',{style:'font-size:13px;color:rgba(255,255,255,.85);line-height:1.65;margin-bottom:14px;font-style:italic;'},'\u201C'+s.outcome+'\u201D'));
+  hdr.appendChild(el('button',{style:`background:${done?'rgba(255,255,255,.92)':'rgba(255,255,255,.18)'};color:${done?th.color:'white'};border:none;border-radius:9px;padding:9px 17px;font-size:13px;font-weight:700;cursor:pointer;`,onClick:()=>toggle(s.id)},done?'\u2713 Tracked':'\uFF0B Mark as Tracked'));
+  scr.appendChild(hdr);
+  scr.appendChild(el('div',{class:'why-box fu',style:`animation-delay:50ms;background:linear-gradient(135deg,${th.light},white);border-color:${th.color}22;`},
+    el('div',{class:'why-lbl',style:`color:${th.color};`},'\uD83D\uDCA1 Why this matters'),
+    el('p',{class:'why-txt'},s.why)
+  ));
+  const ibox=el('div',{class:'ind-box fu',style:'animation-delay:100ms;'});
+  ibox.appendChild(el('div',{class:'ind-title'},'Performance Indicators'));
+  ibox.appendChild(el('div',{class:'ind-sub'},'An NVR registered training organisation demonstrates:'));
+  s.indicators.forEach((ind,i)=>{
+    const row=el('div',{class:'ind-row fu',style:`animation-delay:${120+i*45}ms;`});
+    row.appendChild(el('div',{class:'ind-num',style:`background:${th.light};color:${th.color};`},String(i+1)));
+    row.appendChild(el('div',{class:'ind-txt'},ind));
+    ibox.appendChild(row);
+  });
+  scr.appendChild(ibox);
+  const aStds=s.area.divisions.flatMap(d=>d.standards);
+  const idx=aStds.findIndex(x=>x.id===s.id);
+  const prev=idx>0?aStds[idx-1]:null,next=idx<aStds.length-1?aStds[idx+1]:null;
+  if(prev||next){
+    const nr=el('div',{class:'nav-btns fu',style:'animation-delay:200ms;'});
+    if(prev){const pb=el('div',{class:'nav-btn',style:`background:white;border:2px solid ${th.color};color:${th.color};text-align:left;cursor:pointer;`,onClick:()=>openStd(prev,s.area)});pb.innerHTML='\u2190 '+prev.id+'<span class="nav-lbl">'+prev.title+'</span>';nr.appendChild(pb);}
+    if(next){const nb=el('div',{class:'nav-btn',style:`background:${th.color};color:white;text-align:right;cursor:pointer;`,onClick:()=>openStd(next,s.area)});nb.innerHTML=next.id+' \u2192<span class="nav-lbl">'+next.title+'</span>';nr.appendChild(nb);}
+    scr.appendChild(nr);
+  }
+  scr.appendChild(el('div',{style:'height:8px;'}));
+}
+const mf={name:"RTO Standards 2025",short_name:"RTO 2025",description:"Official 2025 Standards for RTOs (F2025L00354) \u2014 effective 1 July 2025.",start_url:"./",display:"standalone",background_color:"#0B1F3A",theme_color:"#0B1F3A",orientation:"any",
+ icons:[
+  {src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230B1F3A'/%3E%3Ctext y='136' x='96' font-size='120' text-anchor='middle'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E",sizes:"192x192",type:"image/svg+xml",purpose:"any maskable"},
+  {src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='90' fill='%230B1F3A'/%3E%3Ctext y='360' x='256' font-size='320' text-anchor='middle'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E",sizes:"512x512",type:"image/svg+xml",purpose:"any maskable"}
+ ]};
+const mfB=new Blob([JSON.stringify(mf)],{type:'application/json'});
+document.getElementById('mf').href=URL.createObjectURL(mfB);
+if('serviceWorker'in navigator){
+  const sw=`const C='rto2025v3';self.addEventListener('install',e=>{self.skipWaiting();});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim()));});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.open(C).then(cache=>cache.match(e.request).then(r=>{const n=fetch(e.request).then(res=>{cache.put(e.request,res.clone());return res;}).catch(()=>r);return r||n;})));});`;
+  const swB=new Blob([sw],{type:'text/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(swB)).catch(()=>{});
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.installPrompt=e;if(S.view==='home')render();});
+const params=new URLSearchParams(location.search);
+if(params.get('open')){const a=AREAS.find(x=>x.id===params.get('open'));if(a){S.view='area';S.area=a;S.tab='standards';}}
+render();
+</script>
+</body>
+</html>
