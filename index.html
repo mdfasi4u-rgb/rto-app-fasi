@@ -624,9 +624,7 @@ function renderStd(scr){
   scr.appendChild(el('div',{style:'height:8px;'}));
 }
 if('serviceWorker'in navigator){
-  const sw=`const C='rto2025v4';self.addEventListener('install',e=>{self.skipWaiting();});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim()));});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.open(C).then(cache=>cache.match(e.request).then(r=>{const n=fetch(e.request).then(res=>{cache.put(e.request,res.clone());return res;}).catch(()=>r);return r||n;})));});`;
-  const swB=new Blob([sw],{type:'text/javascript'});
-  navigator.serviceWorker.register(URL.createObjectURL(swB)).catch(()=>{});
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.installPrompt=e;if(S.view==='home')render();});
 const params=new URLSearchParams(location.search);
