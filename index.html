@@ -387,7 +387,7 @@ const AREAS=[
 ];
 
 const ALL=AREAS.flatMap(a=>a.divisions.flatMap(d=>d.standards.map(s=>({...s,area:a,theme:T[a.t]}))));
-let S={view:'home',area:null,std:null,search:'',tab:'standards',checked:{},installPrompt:null};
+let S={view:'home',area:null,std:null,search:'',tab:'standards',checked:(function(){try{return JSON.parse(localStorage.getItem('rtoChecked'))||{};}catch(e){return {};}})(),installPrompt:null};
 function pctOf(code){const st=ALL.filter(s=>s.area.code===code);const n=st.filter(s=>S.checked[s.id]).length;return{pct:Math.round(n/st.length*100),n,total:st.length};}
 function totalPct(){return Math.round(Object.keys(S.checked).length/ALL.length*100);}
 function el(tag,attrs,...kids){
@@ -585,7 +585,7 @@ function renderArea(scr){
   scr.appendChild(el('div',{style:'height:8px;'}));
 }
 function openStd(s,a){S.view='standard';S.std={...s,area:a,theme:T[a.t]};S.area=a;render();}
-function toggle(id){S.checked={...S.checked,[id]:!S.checked[id]};if(!S.checked[id])delete S.checked[id];render();}
+function toggle(id){S.checked={...S.checked,[id]:!S.checked[id]};if(!S.checked[id])delete S.checked[id];try{localStorage.setItem('rtoChecked',JSON.stringify(S.checked));}catch(e){}render();}
 function renderStd(scr){
   const s=S.std,th=s.theme,done=S.checked[s.id];
   const hdr=el('div',{class:'std-hdr fu',style:`background:linear-gradient(135deg,${th.color} 0%,${th.color}bb 100%);`});
